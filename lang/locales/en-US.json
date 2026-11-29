@@ -26,9 +26,7 @@
     "loading": "Please wait a moment ...",
     "unknown": "This might be a temporary issue. Please try refreshing.",
     "update": "Updated at",
-    "updateAt": "Will refresh in {time}",
-    "refreshing": "Refreshing in background",
-    "stale": "Data may be outdated"
+    "updateAt": "Will refresh in {time}"
   },
   "footer": {
     "basedOn": "Based on",
@@ -109,7 +107,6 @@
     "minute": "minute",
     "second": "second",
     "fastTip": "Refreshing too frequently. Please try again later.",
-    "recentlyUpdated": "Data was updated recently",
     "refresh": "Retry",
     "today": "Today"
   },

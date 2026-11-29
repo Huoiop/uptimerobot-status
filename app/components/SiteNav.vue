@@ -57,14 +57,15 @@ const openHome = () => {
 // 刷新数据
 const refresh = async () => {
   if (refreshing.value) return;
+  const lastUpdate = statusStore.siteData?.timestamp || 0;
+  // 与自动刷新一致，5 分钟内不重复请求上游
+  if (lastUpdate && Date.now() - lastUpdate < 5 * 60 * 1000) {
+    window.$message.warning(t("meta.fastTip"));
+    return;
+  }
   refreshing.value = true;
   try {
-    const result = await getSiteData({ revalidate: true });
-    if (result?.meta?.revalidated === false) {
-      window.$message.info(t("meta.recentlyUpdated"));
-    } else if (result?.meta?.error) {
-      window.$message.warning(t("header.stale"));
-    }
+    await getSiteData();
   } finally {
     refreshing.value = false;
   }

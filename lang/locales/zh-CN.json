@@ -26,9 +26,7 @@
     "loading": "请稍等片刻 ...",
     "unknown": "这可能是临时性问题，请刷新后重试",
     "update": "更新于",
-    "updateAt": "将于 {time} 后刷新",
-    "refreshing": "后台更新中",
-    "stale": "数据可能不是最新"
+    "updateAt": "将于 {time} 后刷新"
   },
   "footer": {
     "basedOn": "基于",
@@ -109,7 +107,6 @@
     "minute": "分",
     "second": "秒",
     "fastTip": "刷新过于频繁，请稍后再试",
-    "recentlyUpdated": "数据刚刚更新过",
     "refresh": "重试",
     "today": "今日"
   },

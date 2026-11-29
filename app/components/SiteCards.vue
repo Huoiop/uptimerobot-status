@@ -740,16 +740,10 @@ const selectedSummary = computed(() => {
 
 // 重试
 const retry = async () => {
-  await getSiteData({ revalidate: true });
+  await getSiteData();
 };
 
-onMounted(() => {
-  // 完整重载时没有数据，必须拉取；SPA 内部返回且数据较新时不重复请求
-  const timestamp = statusStore.siteData?.timestamp || 0;
-  if (Date.now() - timestamp > 5 * 60 * 1000) {
-    void getSiteData();
-  }
-});
+onMounted(getSiteData);
 
 onMounted(() => {
   window.addEventListener("scroll", clearHoveredBar, true);

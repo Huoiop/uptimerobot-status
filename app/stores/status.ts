@@ -1,6 +1,5 @@
 import { defineStore } from "pinia";
 import type {
-  MonitorsDataMeta,
   MonitorsDataResult,
   SiteLangType,
   SiteType,
@@ -17,8 +16,6 @@ export const useStatusStore = defineStore(
     const siteStatus = ref<SiteType>("loading");
     // 站点数据
     const siteData = ref<MonitorsDataResult>();
-    // 数据缓存 / 刷新状态
-    const siteDataMeta = ref<MonitorsDataMeta>();
     // 滚动高度
     const scrollTop = ref<number>(0);
     // 站点语言
@@ -29,7 +26,6 @@ export const useStatusStore = defineStore(
       passwordRequired,
       siteStatus,
       siteData,
-      siteDataMeta,
       scrollTop,
       siteLang,
     };

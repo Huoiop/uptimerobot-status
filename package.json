@@ -1,7 +1,7 @@
 {
   "name": "site-status",
   "description": "a simple site-status pages, power by uptimerobot",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "author": {
     "name": "imsyy",
     "email": "one@imsyy.top",
@@ -28,7 +28,6 @@
     "crypto-js": "^4.2.0",
     "dayjs": "^1.11.13",
     "jose": "^5.9.6",
-    "lru-cache": "^11.0.2",
     "naive-ui": "^2.41.0",
     "nuxt": "^3.15.2",
     "nuxtjs-naive-ui": "1.0.2",
