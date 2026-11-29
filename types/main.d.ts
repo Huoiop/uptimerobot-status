@@ -123,11 +123,27 @@ export interface MonitorsDataResult {
   timestamp: number;
 }
 
+export interface MonitorsDataMeta {
+  // 上游数据抓取时间
+  fetchedAt: number;
+  // 数据年龄（秒）
+  age: number;
+  // 是否在展示旧数据
+  stale: boolean;
+  // 是否正在后台刷新
+  refreshing: boolean;
+  // 手动刷新是否真正触发
+  revalidated?: boolean;
+  // 后台刷新失败信息
+  error?: string;
+}
+
 export interface MonitorsResult {
   code: number;
   message: string;
-  source: "cache" | "api";
+  source: "cache" | "api" | "stale";
   data: MonitorsDataResult | undefined;
+  meta?: MonitorsDataMeta;
 }
 
 // site lang

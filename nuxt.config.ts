@@ -182,6 +182,14 @@ export default defineNuxtConfig({
   },
   // pwa
   pwa: {
+    // 自动更新 Service Worker，避免长期使用旧前端文件
+    registerType: "autoUpdate",
+    workbox: {
+      cleanupOutdatedCaches: true,
+      clientsClaim: true,
+      skipWaiting: true,
+      navigateFallbackDenylist: [/^\/api\//],
+    },
     manifest: {
       name: siteConfig.siteTitle,
       short_name: siteConfig.siteDescription,

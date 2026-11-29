@@ -11,6 +11,7 @@
       </div>
       <div v-if="updateText" class="banner-update">
         {{ $t("header.update") }} {{ updateText }}
+        <span v-if="freshnessHint"> · {{ freshnessHint }}</span>
       </div>
     </div>
   </header>
@@ -60,6 +61,16 @@ const updateText = computed(() => {
   const timestamp = statusStore.siteData?.timestamp;
   if (!timestamp) return "";
   return formatTime(timestamp, { showTime: true, showOnlyTimeIfToday: true });
+});
+
+// 缓存 / 后台刷新状态提示
+const freshnessHint = computed(() => {
+  const meta = statusStore.siteDataMeta;
+  if (!meta) return "";
+  if (meta.error) return t("header.stale");
+  if (meta.refreshing) return t("header.refreshing");
+  if (meta.stale) return t("header.stale");
+  return "";
 });
 
 // 每 5 分钟自动刷新

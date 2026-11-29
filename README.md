@@ -119,10 +119,16 @@ Notes:
   timeframe requires a paid plan. Daily availability is therefore derived from
   `Downtime` incidents day by day.
 - Dates before a monitor was created are shown as “no data”.
-- Responses are cached server-side for 60 seconds. The UI refreshes every 5 minutes
-  and also provides a manual refresh button.
-- UptimeRobot Free plans are limited to 10 requests/minute. A cache miss normally
-  makes two upstream requests.
+- The server keeps a single in-memory snapshot:
+  - fresh for 60 seconds; repeated requests within that window are served from the cache
+  - after 60 seconds it is served stale while a background refresh runs (up to 15 minutes)
+  - concurrent requests share one upstream fetch
+  - manual refresh triggers a revalidation with a 30-second cooldown
+- The UI refreshes every 5 minutes and pauses while the tab is hidden. If a stale
+  snapshot is being refreshed, the page briefly retries and updates in place.
+- API responses use `Cache-Control: no-store`; the PWA only updates the app shell.
+- UptimeRobot Free plans are limited to 10 requests/minute. An actual refresh makes
+  two upstream requests (`/monitors` and `/incidents`).
 
 ## 🌍 Deployment
 

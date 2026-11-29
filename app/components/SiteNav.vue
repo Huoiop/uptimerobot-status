@@ -39,6 +39,7 @@ import { langData } from "~/assets/data/text";
 const config = useRuntimeConfig();
 const statusStore = useStatusStore();
 const colorMode = useColorMode();
+const { t } = useI18n();
 
 const { siteTitle, siteLogo, siteHome, siteGithub } = config.public;
 
@@ -58,7 +59,12 @@ const refresh = async () => {
   if (refreshing.value) return;
   refreshing.value = true;
   try {
-    await getSiteData();
+    const result = await getSiteData({ revalidate: true });
+    if (result?.meta?.revalidated === false) {
+      window.$message.info(t("meta.recentlyUpdated"));
+    } else if (result?.meta?.error) {
+      window.$message.warning(t("header.stale"));
+    }
   } finally {
     refreshing.value = false;
   }

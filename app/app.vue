@@ -33,6 +33,7 @@
 import IncidentDetail from "~/components/IncidentDetail.vue";
 import IncidentHistory from "~/components/IncidentHistory.vue";
 import { useAppRoute } from "~/composables/useAppRoute";
+import { getSiteData } from "~/utils/helper";
 
 const config = useRuntimeConfig();
 const statusStore = useStatusStore();
@@ -92,8 +93,40 @@ watch(() => statusStore.siteLang, setSiteLang);
 
 onBeforeMount(checkSite);
 
+// 页面重新可见 / 从 bfcache 恢复 / 窗口重新聚焦时，数据过旧则重新拉取
+const refreshIfStale = () => {
+  if (document.hidden || !statusStore.loginStatus) return;
+  const timestamp = statusStore.siteData?.timestamp || 0;
+  if (Date.now() - timestamp > 5 * 60 * 1000) {
+    void getSiteData();
+  }
+};
+
+const onVisibilityChange = () => {
+  if (!document.hidden) refreshIfStale();
+};
+
+const onPageShow = (event: PageTransitionEvent) => {
+  if (event.persisted) refreshIfStale();
+};
+
+const onFocus = () => {
+  refreshIfStale();
+};
+
 onMounted(() => {
   setSiteLang(statusStore.siteLang);
   initRoute();
+  window.addEventListener("visibilitychange", onVisibilityChange);
+  window.addEventListener("pageshow", onPageShow);
+  window.addEventListener("focus", onFocus);
+  window.addEventListener("online", refreshIfStale);
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener("visibilitychange", onVisibilityChange);
+  window.removeEventListener("pageshow", onPageShow);
+  window.removeEventListener("focus", onFocus);
+  window.removeEventListener("online", refreshIfStale);
 });
 </script>
